@@ -24,3 +24,36 @@ class DataValidator:
     def sanitize_string(text):
         pattern = r"[<>&\"'/]"
         return re.sub(pattern, "", text).strip()
+
+
+def sanity_check(pre=None, post=None, message="Sanity check failed"):
+    def decorator(func):
+        def wrapper(*args, **kwargs):
+            # 1. Pre-execution sanity check
+            if pre is not None and not pre(*args, **kwargs):
+                raise ValueError(
+                    f"[Pre-Check Failed] {message} in '{func.__name__}' "
+                    f"with args={args}, kwargs={kwargs}"
+                )
+
+            # 2. Run the original function
+            result = func(*args, **kwargs)
+
+            # 3. Post-execution sanity check
+            if post is not None and not post(result):
+                raise ValueError(
+                    f"[Post-Check Failed] {message} in '{func.__name__}' "
+                    f"returned {result!r}"
+                )
+
+            return result
+
+        # Manually preserve original function metadata (replaces functools.wraps)
+        wrapper.__name__ = func.__name__
+        wrapper.__doc__ = func.__doc__
+        wrapper.__qualname__ = func.__qualname__
+        wrapper.__module__ = func.__module__
+        wrapper.__annotations__ = getattr(func, "__annotations__", {})
+
+        return wrapper
+    return decorator
