@@ -1,13 +1,30 @@
 class Fraction:
   def __init__(self, num, den):
-    self.num = num
-    self.den = den
-
+      if den == 0:
+          raise ValueError('denominator cannot be 0')
+      else:
+          self.num = num
+          self.den = den
+  #
   def __str__(self):
     return '{}/{}'.format(self.num,self.den)
 
   def __int__(self):
     return int(self.convert_to_decimal())
+
+  def check_type(self):
+      if self.den == self.num:
+          return 1
+      elif self.num == 1:
+          return 'unitary'
+      elif self.num > self.den:
+          return 'improper'
+      elif self.num < self.den:
+          return 'proper'
+      elif self.den % 10 == 0:
+          return 'percentage'
+      else:
+          return None
 
   def __float__(self):
     return self.convert_to_decimal()
@@ -95,3 +112,9 @@ class Fraction:
 
   def __pos__(self):
     return Fraction(self.num, self.den)
+
+  def percent(self):
+      return self.num / self.den * 100
+
+
+fr1 = Fraction(3,2)
