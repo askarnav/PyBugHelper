@@ -14,4 +14,4 @@ print("PyBugHelper 2026 Super PYTHON - askarnav")
 # __all__ = ["BugHelper"]
 
 
-from .pybughelper import dataman, file_manager, crypt, games, logger, maths, validate, frac
+from .pybughelper import crypt, dataman, file_manager, finance, fractions, games, iteration, kogger, maths, validate
