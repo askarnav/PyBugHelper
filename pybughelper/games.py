@@ -2,6 +2,9 @@ import pygame
 from turtle import Turtle, Screen
 import tkinter as tk
 
+class PyBug(Exception):
+    pass
+
 
 def music_player(sound):
     pygame.mixer.init()
@@ -78,13 +81,25 @@ class Ball(Turtle):
 
 
 class Win:
-    def __init__(self, title="GameGuy", mode="mainloop"):
+    def __init__(self, title="PyScreen", mode="mainloop", bgclr='white', bgimg=None, ico=None):
         self.screen = Screen()
         self.screen.title(title)
 
         root = self.screen._root
         img = tk.PhotoImage(file="C:/Users/Arnav/Desktop/Coding/Files/Professional(Day 82 to 100)/Bomberman/images/bomberman.gif")
         root.iconphoto(False, img)
+        if ico is not None:
+            img = tk.PhotoImage(
+                file=ico
+            )
+            root.iconphoto(False, img)
+
+        self.screen.bgcolor(bgclr)
+
+        if not bgimg is None:
+            self.screen.bgpic(bgimg)
+
+
 
 
         if mode == "mainloop":
@@ -95,12 +110,14 @@ class Win:
 
 
 class Scoreboard(Turtle):
-    def __init__(self, position:tuple):
+    def __init__(self, position:tuple, font=None):
         super().__init__()
         self.goto(position)
         self.hideturtle()
 
         self.font = ("Arial", 25, "bold")
+        if not font is None:
+            self.font = font
 
         self.lives = 3
         self.score = 0

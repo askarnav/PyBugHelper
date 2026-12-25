@@ -1,7 +1,10 @@
+class PyBug(Exception):
+    pass
+
 class Fraction:
   def __init__(self, num, den):
       if den == 0:
-          raise ValueError('denominator cannot be 0')
+          raise PyBug('denominator cannot be 0')
       else:
           self.num = num
           self.den = den
@@ -116,5 +119,8 @@ class Fraction:
   def percent(self):
       return self.num / self.den * 100
 
+  def __del__(self):
+      self.num = None
+      self.den = None
+      self = None
 
-fr1 = Fraction(3,2)

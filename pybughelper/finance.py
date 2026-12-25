@@ -1,5 +1,8 @@
 import sys
 
+class PyBug(Exception):
+    pass
+
 class AutomaticATM:
     def __init__(self):
         # Saved pins as strings to match future user inputs consistently

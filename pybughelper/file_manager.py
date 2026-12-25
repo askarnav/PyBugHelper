@@ -4,7 +4,8 @@ import pyperclip
 from random import randint, choice, shuffle
 import json
 
-
+class PyBug(Exception):
+    pass
 
 # Only used for reading not writing to a file
 def open_and_read(filepath):

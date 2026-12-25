@@ -29,3 +29,7 @@ class BugLogger:
             print(f"Function '{func.__name__}' took {end - start:.6f} seconds")
             return result
         return wrapper
+
+
+class PyBug(Exception):
+    pass

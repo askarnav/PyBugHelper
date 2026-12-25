@@ -1,5 +1,8 @@
 import re
 
+class PyBug(Exception):
+    pass
+
 class DataValidator:
     @staticmethod
     def is_valid_email(email):

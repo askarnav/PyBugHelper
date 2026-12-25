@@ -1,3 +1,6 @@
+class PyBug(Exception):
+    pass
+
 class Arithmetics:
     def __init__(self):
         self.calculations = {

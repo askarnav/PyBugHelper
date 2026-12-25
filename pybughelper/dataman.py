@@ -1,6 +1,9 @@
 import sqlite3
 import logging
 
+class PyBug(Exception):
+    pass
+
 class SQLX:
     """
     A lightweight, robust wrapper for managing SQLite database engines.
